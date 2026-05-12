@@ -1,0 +1,15 @@
+{
+  "name": "bilibili-follower-ranker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local web tool for ranking a Bilibili user's followers by their own follower counts.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

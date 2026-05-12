@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>B 站粉丝影响力排序</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="masthead">
+          <div>
+            <p class="eyebrow">Bilibili Follower Ranker</p>
+            <h1>查看哪些大 UP 关注了我</h1>
+          </div>
+          <div class="session-pill" id="sessionPill">未登录</div>
+        </header>
+
+        <section class="login-panel" id="loginPanel" aria-label="登录态">
+          <div class="login-summary" id="loginSummary">
+            <div class="summary-user">
+              <img class="summary-avatar" id="summaryAvatar" alt="">
+              <div>
+                <strong id="summaryName">未登录</strong>
+                <span id="summaryMid">请先扫码登录</span>
+              </div>
+            </div>
+            <button class="ghost" id="clearSessionButton" type="button">清除登录态</button>
+          </div>
+          <div class="qr-card">
+            <div class="qr-box" id="qrBox">
+              <span>点击生成二维码</span>
+            </div>
+            <div class="qr-actions">
+              <button class="secondary" id="qrLoginButton" type="button">扫码登录</button>
+            </div>
+          </div>
+          <div class="login-copy">
+            <h2>用 B 站手机端扫码</h2>
+            <p id="loginStatus">登录态只保存在本机 Node 进程内存中，重启服务会清空。</p>
+          </div>
+        </section>
+
+        <section class="status-grid" aria-live="polite">
+          <article>
+            <span>当前账号</span>
+            <strong id="targetName">-</strong>
+          </article>
+          <article>
+            <span>已扫描</span>
+            <strong id="scannedCount">0</strong>
+          </article>
+          <article>
+            <span>命中结果</span>
+            <strong id="matchedCount">0</strong>
+          </article>
+          <article>
+            <span>状态</span>
+            <strong id="scanStatus">待开始</strong>
+          </article>
+          <article class="action-card">
+            <span>扫描</span>
+            <button class="ghost" id="stopButton" type="button" disabled>停止</button>
+          </article>
+        </section>
+
+        <section class="table-tools">
+          <div class="tabs" role="tablist" aria-label="结果视图">
+            <button class="tab active" data-view="all" type="button">全部</button>
+            <button class="tab" data-view="official" type="button">认证号</button>
+            <button class="tab" data-view="million" type="button">百万粉</button>
+          </div>
+          <button class="secondary" id="exportButton" type="button" disabled>导出 CSV</button>
+        </section>
+
+        <section class="results-frame">
+          <table>
+            <thead>
+              <tr>
+                <th>排名</th>
+                <th>用户</th>
+                <th>粉丝数</th>
+                <th>关注数</th>
+                <th>认证</th>
+                <th>空间</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody">
+              <tr class="empty-row">
+                <td colspan="6">暂无结果</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
